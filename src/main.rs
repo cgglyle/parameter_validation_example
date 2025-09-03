@@ -11,7 +11,7 @@ fn enter_info(
     Person {
         name: name.value,
         age: age.0.to_string(),
-        gender: gender.0,
+        gender: gender.value(),
         email: email.0,
     }
 }
@@ -27,7 +27,18 @@ impl Name {
     }
 }
 struct Age(u32);
-struct Gender(String);
+enum Gender {
+    Male, Female
+}
+
+impl Gender {
+    fn value(&self) -> String {
+       match self {
+           Gender::Male => {"male".to_string()}
+           Gender::Female => {"female".to_string()}
+       }
+    }
+}
 struct Email(String);
 
 struct Person {
@@ -46,7 +57,7 @@ mod tests {
         let person = enter_info(
             Name::new("John Doe".to_string()).unwrap(),
             Age(21),
-            Gender("male".to_string()),
+            Gender::Male,
             Email("john_doe@heylyle.com".to_string())
         );
 
