@@ -3,18 +3,23 @@ fn main() {
 }
 
 fn enter_info(
-    name: String,
-    age: u32,
-    gender: String,
-    email: String,
+    name: Name,
+    age: Age,
+    gender: Gender,
+    email: Email,
 ) -> Person {
     Person {
-        name,
-        age: age.to_string(),
-        gender,
-        email,
+        name: name.0,
+        age: age.0.to_string(),
+        gender: gender.0,
+        email: email.0,
     }
 }
+
+struct Name(String);
+struct Age(u32);
+struct Gender(String);
+struct Email(String);
 
 struct Person {
     name: String,
@@ -25,30 +30,15 @@ struct Person {
 
 #[cfg(test)]
 mod tests {
-    use crate::enter_info;
+    use crate::{enter_info, Age, Email, Gender, Name};
 
     #[test]
     fn it_works() {
         let person = enter_info(
-            "John Doe".to_string(),
-            21,
-            "male".to_string(),
-            "john_doe@heylyle.com".to_string()
-        );
-
-        assert_eq!(person.name, "John Doe");
-        assert_eq!(person.age, "21");
-        assert_eq!(person.gender, "male");
-        assert_eq!(person.email, "john_doe@heylyle.com");
-    }
-
-    #[test]
-    fn error_1() {
-        let person = enter_info(
-            "John Doe".to_string(),
-            "male".to_string(),
-            "21".to_string(),
-            "john_doe@heylyle.com".to_string()
+            Name("John Doe".to_string()),
+            Age(21),
+            Gender("male".to_string()),
+            Email("john_doe@heylyle.com".to_string())
         );
 
         assert_eq!(person.name, "John Doe");
