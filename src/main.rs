@@ -41,4 +41,19 @@ mod tests {
         assert_eq!(person.gender, "male");
         assert_eq!(person.email, "john_doe@heylyle.com");
     }
+
+    #[test]
+    fn error_1() {
+        let person = enter_info(
+            "John Doe".to_string(),
+            "male".to_string(),
+            "21".to_string(),
+            "john_doe@heylyle.com".to_string()
+        );
+
+        assert_eq!(person.name, "John Doe");
+        assert_eq!(person.age, "21");
+        assert_eq!(person.gender, "male");
+        assert_eq!(person.email, "john_doe@heylyle.com");
+    }
 }
