@@ -4,13 +4,13 @@ fn main() {
 
 fn enter_info(
     name: String,
-    age: String,
+    age: u32,
     gender: String,
     email: String,
 ) -> Person {
     Person {
         name,
-        age,
+        age: age.to_string(),
         gender,
         email,
     }
@@ -31,7 +31,7 @@ mod tests {
     fn it_works() {
         let person = enter_info(
             "John Doe".to_string(),
-            "21".to_string(),
+            21,
             "male".to_string(),
             "john_doe@heylyle.com".to_string()
         );
